@@ -3,7 +3,9 @@ Prerequisites:
 1. Install ColdsweatQPKG.
 2. Gain sFTP access to your QNAP.
 
-Step 1: add the following to `<application-folder>/coldsweat/coldsweat/frontend.py`:
+## Step 1
+
+Add the following to `<application-folder>/coldsweat/coldsweat/frontend.py`:
 ```
 @GET(r'^/feeds/fetch$')
 def feed_fetch_all_now(self):
@@ -15,7 +17,9 @@ def feed_fetch_all_now(self):
 		raise HTTPForbidden('This feature has not been allowed')
 ```
 
-Step 2: add the following to `<application-folder>/coldsweat/coldsweat/config.py`:
+## Step 2
+
+Add the following to `<application-folder>/coldsweat/coldsweat/config.py`:
 ```
 # Add this to DEFAULTS array:
 'fetch_override'	: 'no',
@@ -24,7 +28,9 @@ Step 2: add the following to `<application-folder>/coldsweat/coldsweat/config.py
 'fetch_override': parser.getboolean,
 ```
 
-Step 3: add the following to `<data-folder>/config`:
+## Step 3
+
+Add the following to `<data-folder>/config`:
 ```
 ; If enabled, all feeds will be re-fetched when 'http://<host>:<port>/feeds/fetch' is called, regardless of 'min_interval'.
 ;fetch_override: no
