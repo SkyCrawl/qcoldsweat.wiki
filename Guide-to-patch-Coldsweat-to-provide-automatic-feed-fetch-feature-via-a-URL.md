@@ -1,5 +1,3 @@
-# Guide to patch Coldsweat to provide automatic feed fetch feature via a URL
-
 Prerequisites:
 
 1. Install ColdsweatQPKG.
