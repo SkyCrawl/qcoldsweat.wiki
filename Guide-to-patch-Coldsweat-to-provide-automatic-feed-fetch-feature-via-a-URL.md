@@ -36,3 +36,7 @@ Add the following to `<data-folder>/config`:
 ; If enabled, all feeds will be re-fetched when 'http://<host>:<port>/feeds/fetch' is called, regardless of 'min_interval'.
 ;fetch_override: no
 ```
+
+## Step 4
+
+Restart the QPKG :). Equivalent to disable/enable operations in your App Center.
