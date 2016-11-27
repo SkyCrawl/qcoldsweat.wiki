@@ -2,7 +2,7 @@ Welcome to the coldsweat-qpkg wiki! Use the menu on the right to find the desire
 
 Let's use this page as a common ground for the other Wiki pages. As such, we have to explain several things.
 
-## ColdsweatQPKG folder structure
+## ColdsweatQPKG's folder structure
 
 ColdsweatQPKG uses two different file-system locations to store its files:
 
