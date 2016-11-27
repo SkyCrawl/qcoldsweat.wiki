@@ -10,4 +10,4 @@ ColdsweatQPKG uses two different file system locations to store its files:
     * The `<static-data>` folder is usually `MD0_DATA`, `HDA_DATA`, `CACHEDEV1_DATA` etc. If you don't know, the `find / -name "ColdsweatQPKG"` command will find the exact location for you.
 2. `/home/coldsweat`.
 
-From this moment, the first shall be called `<application folder>` and the second `<data-folder>`.
+From this moment, the first shall be called `<application folder>` and the second shall be called `<data-folder>`.
