@@ -2,6 +2,7 @@ Prerequisites:
 
 1. Install ColdsweatQPKG.
 2. Gain sFTP access to your QNAP.
+3. Read the [Home](https://github.com/SkyCrawl/coldsweat-qpkg/wiki) page.
 
 ## Step 1
 
