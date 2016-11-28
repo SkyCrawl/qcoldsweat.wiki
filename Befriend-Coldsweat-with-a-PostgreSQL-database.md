@@ -3,3 +3,5 @@ I haven't ventured to this area so feel free to discover new lands for yourself.
 Coldsweat uses the [psycopg2](http://initd.org/psycopg/docs/install.html) python module to communicate with PostgreSQL and at the time of writing, the following versions are supported:
 * Python 2 versions from 2.5 to 2.7
 * PostgreSQL versions from 7.4 to 9.5
+
+Major versions of 'psycopg2' seem to be released annualy (the latest in July 2016) so it's going to take some time until PostgreSQL v9.6.x is supported.
