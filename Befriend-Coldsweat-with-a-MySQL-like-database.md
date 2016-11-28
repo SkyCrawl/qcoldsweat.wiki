@@ -7,6 +7,8 @@ Prerequisites:
     * Python 2.7.x.
     * MySQL 3.23 through 5.5.
 
+<font color="red">TODO</font>
+
 ## Open the web console of your QNAP
 
 Login afterwards.
