@@ -23,34 +23,34 @@ def feed_fetch_all_now(self):
 There are two array definitions in `<application-folder>/coldsweat/coldsweat/config.py`:
 ```
 DEFAULTS = {
-    'min_interval'      : '900',
-    'max_errors'        : '50',
-    'max_history'       : '7',
-    'timeout'           : '10',
-    'processes'         : '4',
-    'level'             : 'INFO',
-    'filename'          : '',
-    'static_url'        : '',
-    'load'              : ''
+    'min_interval' : '900',
+    'max_errors'   : '50',
+    'max_history'  : '7',
+    'timeout'      : '10',
+    'processes'    : '4',
+    'level'        : 'INFO',
+    'filename'     : '',
+    'static_url'   : '',
+    'load'         : ''
 }
 
 converters = {
-    'min_interval'  : parser.getint,
-    'max_errors'    : parser.getint,
-    'max_history'   : parser.getint,
-    'timeout'       : parser.getint,
-    'processes'     : parser.getint,
+    'min_interval' : parser.getint,
+    'max_errors'   : parser.getint,
+    'max_history'  : parser.getint,
+    'timeout'      : parser.getint,
+    'processes'    : parser.getint,
 }
 ```
 
 Add this to the DEFAULTS array:
 ```
-'fetch_override'	: 'no',
+'fetch_override'	 : 'no',
 ```
 
 Add this to the CONVERTERS array:
 ```
-'fetch_override': parser.getboolean,
+'fetch_override' : parser.getboolean,
 ```
 
 ## Step 3
