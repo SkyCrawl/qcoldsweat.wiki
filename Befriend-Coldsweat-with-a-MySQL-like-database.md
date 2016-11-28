@@ -7,7 +7,8 @@ Prerequisites:
     * Python 2.7.x.
     * MySQL 3.23 through 5.5.
 
-<font color="red">TODO</font>
+__DANGER!!!__
+Since the target database is included in QNAP's firmware, they can decide to upgrade it at any time. This means that ColdsweatQPKG may stop working after the upgrade (see compatibility above), and in extreme cases, the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/).
 
 ## Open the web console of your QNAP
 
