@@ -10,17 +10,17 @@ Prerequisites:
 __DANGER!!!__  
 Since the target database is included in QNAP's firmware, they can decide to upgrade it at any time. This means that ColdsweatQPKG may stop working after the upgrade (see compatibility above), and in extreme cases, the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/).
 
-## Open the web console of your QNAP
+## Step 1: open the web console of your QNAP
 
 Login afterwards.
 
-## Go to "Control Panel -> Application Servers -> Server SQL"
+## Step 2: go to "Control Panel -> Application Servers -> Server SQL"
 
 1. Enable this service and allow "TCP/IP networking". Feel free to set a non-standard port if you like.
 2. Hit the `Reinitialize root password` and `Reinitialize database` buttons.
 3. There's also an offer to install `phpMyAdmin` - do that.
 
-## Open phpMyAdmin
+## Step 3: open phpMyAdmin
 
 1. Login as `root`, with `admin` as password.
 2. __IMPORTANT__: Go to the "SQL" tab and run the following SQL query to change the default password): `SET PASSWORD FOR root@localhost = PASSWORD('<your-new-password>');`
@@ -29,13 +29,13 @@ Login afterwards.
 5. Go to the "User accounts" tab again and click on "Edit privileges" for the newly created `coldsweat` user. Switch to the "Database" tab in this view and grant the user privileges over database `coldsweat`.
 6. __OPTIONAL__: if you go to the "Import" tab, that's where you can initialize the `coldsweat` database with data (e.g. after you convert your SQLite database into an ".sql" script, see [here](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Guide-to-migrating-your-SQLite-to-a-MySQL-like-database)).
 
-## SSH (or sFTP) into your QNAP
+## Step 4: SSH (or sFTP) into your QNAP
 
 Edit `<data-folder>/config`:
 
 1. Prepend the `connection_url: sqlite:////home/coldsweat/database` line with a semicolon (comment it).
 2. Replace the `;connection_url: mysql://username:password@localhost/coldsweat` line with `connection_url: mysql://coldsweat:<your-new-password>@127.0.0.1/coldsweat`.
 
-## Restart the QPKG
+## Step 5: restart the QPKG
 
 Equivalent to disable/enable in App Center.
