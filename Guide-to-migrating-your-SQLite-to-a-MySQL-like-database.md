@@ -2,7 +2,7 @@ Eventually, Coldsweat will have its own uniform interface to migrate database co
 
 1. Install ColdsweatQPKG on your QNAP.
 2. Gain sFTP access to your QNAP.
-3. Make yourself familiar with ColdsweatQPKG's folder structure.
+3. Make yourself familiar with [ColdsweatQPKG's folder structure](https://github.com/SkyCrawl/coldsweat-qpkg/wiki).
 
 The below guide is made for UNIX/Linux like systems. The same process can be adapted for Windows though.
 
