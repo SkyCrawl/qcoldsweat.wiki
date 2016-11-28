@@ -37,7 +37,7 @@ The result SQL script needs a little post-processing (the script is not exactly 
 
 1. Add `USE coldsweat;` as the FIRST LINE of the script. It must work with the `coldsweat` database.
 2. Replace all occurrences of `NOT NULL PRIMARY KEY` with `NOT NULL PRIMARY KEY AUTO_INCREMENT`. Coldsweat doesn't generate its own record IDs.
-3. Replace every field-enclosing backtick (`\``) for a single quote (`'`) in the first `INSERT INTO` statement for every table. This is a heavy blunder of the python script...
+3. Replace every field-enclosing backtick (`\\``) for a single quote (`'`) in the first `INSERT INTO` statement for every table. This is a heavy blunder of the python script...
 4. Replace `DROP TABLE IF EXISTS read;` for `DROP TABLE IF EXISTS \`read\`;`. After all, `read` is a keyword for some databases and if you have a table named the same way, you have to escape it.
 
 Now, your SQL script should, hopefully, be accepted by most databases. Make sure you have a MySQL-like database ready (follow [this](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Befriend-Coldsweat-with-a-MySQL-like-database) guide) and import the SQL script into it.
