@@ -17,7 +17,7 @@ Since the target database is included in QNAP's firmware, they can decide to upg
 3. Hit the `Reinitialize root password` and `Reinitialize database` buttons.
 4. There's also an offer to install `phpMyAdmin` - do that.
 
-## Step 3: open phpMyAdmin
+## Step 2: open phpMyAdmin
 
 1. Login as `root`, with `admin` as password.
 2. __IMPORTANT__: Go to the "SQL" tab and run the following SQL query to change the default password): `SET PASSWORD FOR root@localhost = PASSWORD('<your-new-password>');`
@@ -26,13 +26,13 @@ Since the target database is included in QNAP's firmware, they can decide to upg
 5. Go to the "User accounts" tab again and click on "Edit privileges" for the newly created `coldsweat` user. Switch to the "Database" tab in this view and grant the user privileges over database `coldsweat`.
 6. __OPTIONAL__: if you go to the "Import" tab, that's where you can initialize the `coldsweat` database with data (e.g. after you convert your SQLite database into an ".sql" script, see [here](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Guide-to-migrating-your-SQLite-to-a-MySQL-like-database)).
 
-## Step 4: SSH (or sFTP) into your QNAP
+## Step 3: SSH (or sFTP) into your QNAP
 
 Edit `<data-folder>/config`:
 
 1. Prepend the `connection_url: sqlite:////home/coldsweat/database` line with a semicolon (comment it).
 2. Replace the `;connection_url: mysql://username:password@localhost/coldsweat` line with `connection_url: mysql://coldsweat:<your-new-password>@127.0.0.1/coldsweat`.
 
-## Step 5: restart the QPKG
+## Step 4: restart the QPKG
 
 Equivalent to disable/enable in App Center.
