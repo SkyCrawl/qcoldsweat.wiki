@@ -29,7 +29,7 @@ DEFAULTS = {
     'timeout'           : '10',
     'processes'         : '4',
     'level'             : 'INFO',
-    'filename'          : '',       # Don't log
+    'filename'          : '',
     'static_url'        : '',
     'load'              : ''
 }
@@ -48,7 +48,7 @@ Add this to the DEFAULTS array:
 'fetch_override'	: 'no',
 ```
 
-Add this into CONVERTERS array:
+Add this to the CONVERTERS array:
 ```
 'fetch_override': parser.getboolean,
 ```
