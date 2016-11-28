@@ -8,7 +8,7 @@ Prerequisites:
     * MySQL 3.23 through 5.5.
 
 __DANGER!!!__  
-Since the target database is included in QNAP's firmware, they can decide to upgrade it at any time. This means that ColdsweatQPKG may stop working after the upgrade (latest QTS 4.2.2 already includes MariaDB 5.3 + MySQL 5.5 - see compatibility above), and in extreme cases, the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/).
+Since the target database is included in QNAP's firmware, they can decide to upgrade it at any time. This means that ColdsweatQPKG may stop working after the upgrade (latest QTS 4.2.2 already includes MariaDB 5.3 + MySQL 5.5 - see compatibility above), and in extreme cases, the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/). Unless you want to install your own MySQL database or prefer [PostgreSQL](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Befriend-Coldsweat-with-a-PostgreSQL-database).
 
 ## Step 1: open the web console of your QNAP
 
