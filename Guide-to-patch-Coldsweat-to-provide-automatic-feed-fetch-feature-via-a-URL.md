@@ -65,4 +65,8 @@ fetch_override: yes
 
 ## Step 4
 
+Create a bookmarklet pointing to `http://<host-or-ip-address-of-your-qnap>:3333/feeds/fetch` in your browser. Once you use it, Coldsweat will re-fetch all feeds and redirect to the index page (where you can login or browse through the new articles).
+
+## Step 5
+
 Restart the QPKG :). Equivalent to disable/enable operations in your App Center.
