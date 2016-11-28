@@ -3,6 +3,9 @@ This guide is specific for QNAP devices, the MariaDB database included in its fi
 Prerequisites:
 
 1. Make yourself familiar with [ColdsweatQPKG's folder structure](https://github.com/SkyCrawl/coldsweat-qpkg/wiki).
+2. Coldsweat uses the [python-mysql](https://pypi.python.org/pypi/MySQL-python) module to communicate with MySQL-like databases and at the time of writing, the following versions are supported:
+    * Python 2.7.
+    * MySQL 3.23 through 5.5.
 
 ## Open the web console of your QNAP
 
