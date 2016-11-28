@@ -12,13 +12,10 @@ Since the target database is included in QNAP's firmware, they can decide to upg
 
 ## Step 1: open the web console of your QNAP
 
-Login afterwards.
-
-## Step 2: go to "Control Panel -> Application Servers -> Server SQL"
-
-1. Enable this service and allow "TCP/IP networking". Feel free to set a non-standard port if you like.
-2. Hit the `Reinitialize root password` and `Reinitialize database` buttons.
-3. There's also an offer to install `phpMyAdmin` - do that.
+1. Login. Go to "Control Panel -> Application Servers -> Server SQL".
+2. Enable this service and allow "TCP/IP networking". Feel free to set a non-standard port if you like.
+3. Hit the `Reinitialize root password` and `Reinitialize database` buttons.
+4. There's also an offer to install `phpMyAdmin` - do that.
 
 ## Step 3: open phpMyAdmin
 
