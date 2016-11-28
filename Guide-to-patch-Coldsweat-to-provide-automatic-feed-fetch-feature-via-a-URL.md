@@ -65,7 +65,7 @@ fetch_override: yes
 
 ## Step 4
 
-Create a bookmarklet pointing to `http://<host-or-ip-address-of-your-qnap>:3333/feeds/fetch` in your browser. Once you use it, Coldsweat will re-fetch all feeds and redirect you to the index page (where you can login or browse through the new articles).
+Create a bookmarklet pointing to `http://<host-or-ip-address-of-your-qnap>:3333/feeds/fetch` in your browser. Once you use it, Coldsweat will re-fetch all feeds and then redirect you to the index page (where you can login or browse through the new articles).
 
 ## Step 5
 
