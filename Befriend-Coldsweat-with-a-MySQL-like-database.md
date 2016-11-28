@@ -1,1 +1,11 @@
-TODO
+- Enable "Server SQL" in QTS (Control Panel/Application Servers)
+	- Enable TCP/IP networking. If you don't want to use the default port, that's fine.
+	- Reinitialize root password
+	- Reinitialize database
+- Install phpMyAdmin through App Store
+- Open phpMyAdmin and login (by default, root@admin)
+	- Go to the "SQL" tab and run the following SQL query (change default password):
+		SET PASSWORD FOR root@localhost = PASSWORD('yourpassword');
+	- Go to the "User accounts" tab and create a new password-enabled localhost user "coldsweat". Leave "Create database with same name and grant all privileges" option unchecked. Apply priveleges as shown in the screenshot.
+	- Go to the "Databases" tab and create a new database named "coldsweat". Set the appropriate encoding. For me, it was "utf8mb4_czech_ci".
+	- Go to the "User accounts" tab and click on "Edit privileges" for the "coldsweat" user. Switch to the "Database" tab in this view and grant the user "coldsweat" privileges over database "coldsweat".
