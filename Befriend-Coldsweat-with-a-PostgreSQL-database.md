@@ -1,1 +1,5 @@
 I haven't ventured to this area so feel free to discover new lands for yourself. I recommend trying with [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866).
+
+Coldsweat uses the [psycopg2](http://initd.org/psycopg/docs/install.html) python module to communicate with PostgreSQL and at the time of writing, the following versions are supported:
+* Python 2 versions from 2.5 to 2.7
+* PostgreSQL versions from 7.4 to 9.5
