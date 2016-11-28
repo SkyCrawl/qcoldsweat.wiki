@@ -20,12 +20,36 @@ def feed_fetch_all_now(self):
 
 ## Step 2
 
-Add the following to `<application-folder>/coldsweat/coldsweat/config.py`:
+There are two array definitions in `<application-folder>/coldsweat/coldsweat/config.py`:
 ```
-# Add this to DEFAULTS array:
-'fetch_override'	: 'no',
+DEFAULTS = {
+    'min_interval'      : '900',
+    'max_errors'        : '50',
+    'max_history'       : '7',
+    'timeout'           : '10',
+    'processes'         : '4',
+    'level'             : 'INFO',
+    'filename'          : '',       # Don't log
+    'static_url'        : '',
+    'load'              : ''
+}
 
-# Add this into 'converters':
+converters = {
+    'min_interval'  : parser.getint,
+    'max_errors'    : parser.getint,
+    'max_history'   : parser.getint,
+    'timeout'       : parser.getint,
+    'processes'     : parser.getint,
+}
+```
+
+Add this to the DEFAULTS array:
+```
+'fetch_override'	: 'no',
+```
+
+Add this into CONVERTERS array:
+```
 'fetch_override': parser.getboolean,
 ```
 
@@ -34,7 +58,7 @@ Add the following to `<application-folder>/coldsweat/coldsweat/config.py`:
 Add the following to `<data-folder>/config`:
 ```
 ; If enabled, all feeds will be re-fetched when 'http://<host>:<port>/feeds/fetch' is called, regardless of 'min_interval'.
-;fetch_override: no
+fetch_override: yes
 ```
 
 ## Step 4
