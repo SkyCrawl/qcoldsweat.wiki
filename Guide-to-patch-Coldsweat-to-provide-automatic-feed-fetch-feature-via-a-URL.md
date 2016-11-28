@@ -1,4 +1,6 @@
-Prerequisites:
+Eventually, Coldsweat will have its own equivalent feature so this is a temporary hack, oblivious of user accounts (fetches anything and everything). As such, it also doesn't require user password before performing the fetch operation.
+
+Anyway, prerequisites to this hack are:
 
 1. Install ColdsweatQPKG v0.9.6-x.
 2. Gain sFTP access to your QNAP.
