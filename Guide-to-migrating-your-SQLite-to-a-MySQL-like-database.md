@@ -8,7 +8,7 @@ The below guide is made for UNIX/Linux like systems. The same process can be ada
 
 ## Step 1
 
-If you want to convert the database outside of your QNAP (e.g. your PC), first retrieve `<data-folder>/database`. Then save [this python script](http://stackoverflow.com/a/1067365/5743682) as `dump_for_mysql.py` somewhere on the target device.
+If you want to convert the database outside of your QNAP (e.g. your PC), first retrieve `<data-folder>/sqlite.db`. Then save [this python script](http://stackoverflow.com/a/1067365/5743682) as `dump_for_mysql.py` somewhere on the target device.
 
 ## Step 2
 
@@ -26,7 +26,7 @@ Let's assume that:
 
 This is how you convert your SQLite database into an SQL script:
 ```
-sqlite3 database .dump | python dump_for_mysql.py > dump.sql
+sqlite3 sqlite.db .dump | python dump_for_mysql.py > dump.sql
 ```
 
 The result `dump.sql` file is what we've been after.
