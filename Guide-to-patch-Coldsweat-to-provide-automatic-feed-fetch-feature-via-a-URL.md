@@ -57,7 +57,7 @@ Add this to the CONVERTERS array:
 
 ## Step 3
 
-Add the following to `<data-folder>/config`:
+Add the following to `<data-folder>/config` and into the `[web]` section:
 ```
 ; If enabled, all feeds will be re-fetched when 'http://<host>:<port>/feeds/fetch' is called, regardless of 'min_interval'.
 fetch_override: yes
