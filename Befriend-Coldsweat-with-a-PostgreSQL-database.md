@@ -15,7 +15,7 @@ What freaks me out is that I've been able to compile and use:
 * GNU grep and GNU readline.
 * Some Python modules with C extensions.
 
-using the exact same method - no issues whatsoever. I'm way too disgusted to continue this anytime soon, sorry. Sometimes, the world doesn't make sense.
+using the exact same method - no issues whatsoever. I'm way too disgusted to continue this anytime soon, sorry. Humanity's creations seem not to make any sense perhaps a little too often.
 
 __Outdated:__  
 I recommend trying with [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866), unless your QNAP's architecture is ARM in which case it's probably a better idea to go with the outdated PostgreSQL QPKG available through App Center.
