@@ -1,3 +1,6 @@
+Work under progress :).
+
+__OUTDATED:__
 This guide is specific for QNAP devices, the MariaDB database included in its firmware (QTS) and `phpMyAdmin` (respective administration tool) but can easily be adapted for other databases and administration tools.
 
 Prerequisites:
