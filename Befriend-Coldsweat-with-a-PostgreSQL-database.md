@@ -1,7 +1,18 @@
-Work under progress :). Looks like I'll have to make a guide (and more, look forward to it) for this too.
+Well... if I compile PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries are linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded when the compiled binary is executed. The problem is:
+* Linker prefers system libraries (not Entware's) by default but system libraries are quite old... QTS's GLIBC is leaps and bounds behind of the Entware's and the compiled binaries won't run.
+* Should we try to make the linker prefer Entware's libraries, the system's binaries will in turn start to crap out on segmentation faults. I don't know of a way of changing the order for a single command and even if there is one, I don't think it's a solution that we can apply for every call of the database's binaries, including from within Coldsweat (perhaps).
+* Finally, we can't compile the database statically (embeds the referenced libraries into the binaries) because that is not supported by Entware's `gcc`.
+
+So, in short:
+
+1. QNAP is being slacky with the libraries ("who cares... as long as it works, right?") which have NOT been compiled statically, leaving us no options at controlling the linker at runtime...
+2. Entware's GCC doesn't support static compilation (`LDFLAGS="-static"`).
+3. As far as I know, GCC doesn't allow to specify the target GLIBC and even if it does, we would still have to pass through the database's Makefiles somehow.
+
+A pretty nice deadlock, with only one way out: cross-compilation. I'm way too disgusted to continue this anytime soon, sorry.
 
 __Outdated:__  
-I haven't ventured to this area so feel free to discover new lands for yourself. I recommend trying with [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866), unless your QNAP's architecture is ARM in which case it's probably a better idea to go with the outdated PostgreSQL QPKG available through App Center.
+I recommend trying with [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866), unless your QNAP's architecture is ARM in which case it's probably a better idea to go with the outdated PostgreSQL QPKG available through App Center.
 
 Coldsweat uses the [psycopg2](http://initd.org/psycopg/docs/install.html) python module to communicate with PostgreSQL and at the time of writing, the following versions are supported:
 * Python 2 versions from 2.5 to 2.7
