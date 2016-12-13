@@ -13,8 +13,7 @@ Add the following to `<application-folder>/coldsweat/coldsweat/frontend.py`:
 @GET(r'^/feeds/fetch$')
 def feed_fetch_all_now(self):
     if config.web.fetch_override:
-        fc = FeedController()
-        fc.fetch_all_feeds()
+        self.fetch_all_feeds()
         return self.entry_list()
     else:
         raise HTTPForbidden('This feature has not been allowed')
