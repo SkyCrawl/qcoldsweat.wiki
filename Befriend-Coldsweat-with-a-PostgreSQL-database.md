@@ -1,27 +1,17 @@
-Well... if I compile PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries are linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded again when the compiled binary is executed. The problem is:
-* Linker prefers system libraries (not Entware's) by default but system libraries are quite old... QTS's GLIBC is leaps and bounds behind of the Entware's and the compiled binaries won't run.
-* Should we try to make the linker prefer Entware's libraries, the system's binaries will in turn start to crap out on segmentation faults. I don't know of a way of changing the order for a single command and even if there is one, I don't think it's a solution that we can apply for every call of the database's binaries, including from within Coldsweat (perhaps).
-* Finally, we can't compile the database statically (embeds the referenced libraries into the binaries) because that is not supported by Entware's `gcc`.
+Coldsweat uses the [psycopg2](https://github.com/psycopg/psycopg2) python module to communicate with PostgreSQL and at the time of writing, its [compatibility](https://github.com/psycopg/psycopg2/blob/master/doc/src/install.rst) is:
+* Python 2 versions from 2.6 to 2.7
+* Python 3 versions from 3.1 to 3.6
+* PostgreSQL server versions from 7.4 to 9.6
+* PostgreSQL client library version from 9.1
 
-So, in short:
+Major versions of 'psycopg2' seem to be released annualy (the latest in July 2016) so it's going to take some time until PostgreSQL v9.6.x is fully supported. I can not be sure but it seems that the latest source is compatible with PostgreSQL v9.6.x, despite no official release marks that yet.
 
-1. QNAP is being slacky with the libraries ("who cares... as long as it works, right?") which have NOT been compiled statically, leaving us no options at controlling the linker at runtime...
-2. Entware's GCC doesn't support static compilation (`LDFLAGS="-static"`) and the packages contain no static libraries.
-3. As far as I know, GCC doesn't allow to specify the target GLIBC and even if it does, we would still have to pass through the database's Makefiles somehow.
+The fastest way to install the latest PostgreSQL on QNAP is [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866), unless your QNAP's architecture is ARM in which case it's probably a better idea to go with the PostgreSQL QPKG available through App Center. At the moment, there are two versions of that: PostgreSQL 9.6 and PostgreSQL 9.3.4.2. Tread carefully, however, as the App Center QPKGs are not updated very often and you might be left with an early database version for a LONG time :).
 
-A pretty nice deadlock, with only one way out: cross-compilation.
+## Don't bother compiling Postgre from source, unless you cross-compile
 
-What freaks me out is that I've been able to compile and use:
-* GNU grep and GNU readline.
-* Some Python modules with C extensions.
+Why? Because I tried :). When I compiled PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries were linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded again when the compiled binary is executed. Not surprising that Entware's `gcc` compiles against Entware's libraries. Problem is, system libraries were looked up and loaded when I tried to execute the compiled binary. It would seem that QNAP's linker is distinct from Entware's and logically, it prefers system libraries (not Entware's). But system libraries are VERY old (at least, QTS's GLIBC is leaps and bounds behind Entware's) and the compiled binary simply did not run.
 
-using the exact same compilation process - no issues whatsoever. I'm way too disgusted to continue this anytime soon, sorry. Humanity's creations seem not to make any sense perhaps a little too often.
+In case you're like me and get the brilliant idea to make QNAP's linker prefer Entware's libraries, **DON'T**. You see, QTS's system tools are compiled against system libraries, and DYNAMICALLY. If you point the linker to Entware's libraries instead, pretty much all system tools (including `echo`) will crap out on segmentation faults. In general, no software can cope with newer versions of libraries without extra modifications.
 
-__Outdated:__  
-I recommend trying with [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866), unless your QNAP's architecture is ARM in which case it's probably a better idea to go with the outdated PostgreSQL QPKG available through App Center.
-
-Coldsweat uses the [psycopg2](http://initd.org/psycopg/docs/install.html) python module to communicate with PostgreSQL and at the time of writing, the following versions are supported:
-* Python 2 versions from 2.5 to 2.7
-* PostgreSQL versions from 7.4 to 9.5
-
-Major versions of 'psycopg2' seem to be released annualy (the latest in July 2016) so it's going to take some time until PostgreSQL v9.6.x is supported.
+The solution might be to run Postgre in some sort of virtual environment. However, that is not among my Linux skills yet and even then, it's a bit of a hassle. Another solution is static compilation (embeds the referenced libraries into the binaries) but Entware's `gcc` doesn't support that. In short, we've hit a certain deadlock, with only one way out: cross-compilation.
