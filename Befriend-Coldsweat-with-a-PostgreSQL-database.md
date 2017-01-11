@@ -8,6 +8,9 @@ Major versions of 'psycopg2' seem to be released annualy (the latest in July 201
 
 The most convenient way to install PostgreSQL on QNAP is via App Center. Tread carefully, however, as the App Center QPKGs are not updated very often and you might be left with an early database version for a LONG time :). Alternatively, [QPostgreSQL](https://forum.qnap.com/viewtopic.php?f=320&t=112074&p=576866&hilit=postgresql#p576866) seems to offer the latest PostgreSQL version for non-ARM machines.
 
+**TODO**  
+I haven't actually tried to use Coldsweat with a PostgreSQL database yet. Feel free to try :).
+
 ## Don't bother compiling Postgre from source, unless you cross-compile
 
 Why? Because I tried :). When I compiled PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries were linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded again when the compiled binary is executed. Not surprising that Entware's `gcc` compiles against Entware's libraries. Problem is, system libraries were looked up and loaded when I tried to execute the compiled binary. It would seem that QNAP's linker is distinct from Entware's and logically, it prefers system libraries (not Entware's). But system libraries are VERY old (at least, QTS's GLIBC is leaps and bounds behind Entware's) and the compiled binary simply did not run.
