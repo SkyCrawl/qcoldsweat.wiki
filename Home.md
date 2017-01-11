@@ -1,4 +1,4 @@
-Welcome to the coldsweat-qpkg wiki! Use the menu on the right to find the desired article.
+Welcome to the coldsweat-qpkg wiki! Use menu on the right to find the desired article.
 
 Let's use this page as a common ground for the other Wiki pages. As such, we have to explain several things.
 
