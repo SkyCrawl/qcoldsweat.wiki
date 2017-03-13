@@ -1,14 +1,12 @@
-This guide is specific for:
-* QNAP devices
+Despite this guide should be easily adaptable for other databases and administration tools, it is specific for:
+* QNAP devices,
 * MariaDB database included in the firmware (QTS),
 * and `phpMyAdmin` (respective administration tool).
 
-However, it should be easily adaptable for other databases and administration tools.
-
 __WARNING!!!__  
-Since the target database is included in QNAP's firmware, they can decide to upgrade it at any time. This means that QColdsweat may stop working after the upgrade (latest QTS 4.2.2 already includes MariaDB 5.3 + MySQL 5.5 - see compatibility above), and in extreme cases, the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/), unless installing one's own MySQL or [PostgreSQL](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-PostgreSQL-database) database is preferred.
+As pointed out below, Coldsweat currently only supports MySQL 5.5. At the time of writing, QTS 4.2.2 already includes MariaDB 5.3 and MySQL 5.5, which means that QColdsweat may stop working after virtually any QTS upgrade if you're not careful. In extreme cases, even the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/), unless installing one's own MySQL or [PostgreSQL](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-PostgreSQL-database) database is preferred.
 
-This guide assumes that you've made yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki).
+This guide further assumes that you've made yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki).
 
 ## Step 1: open the web console of your QNAP
 
@@ -28,9 +26,15 @@ This guide assumes that you've made yourself familiar with [QColdsweat's folder 
 
 ## Step 3: SSH into your QNAP
 
-And install [python-mysql](https://pypi.python.org/pypi/MySQL-python) - a python module used by Coldsweat to communicate with MySQL-like databases. At the time of writing, the following versions are supported:
-    * Python 2.7.x.
-    * MySQL 3.23 through 5.5.
+And install [python-mysql](https://pypi.python.org/pypi/MySQL-python):
+
+```
+opkg install python-mysql
+```
+
+Coldsweat uses this module to communicate with MySQL-like databases. At the time of writing, latest version of the module is `1.2.5-1` and is compatible with:
+* Python 2.7.x.
+* MySQL 3.23 through 5.5.
 
 ## Step 4: SSH (or sFTP) into your QNAP
 
