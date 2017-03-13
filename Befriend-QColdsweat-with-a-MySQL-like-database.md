@@ -19,10 +19,10 @@ This guide further assumes that you've made yourself familiar with [QColdsweat's
 
 1. Login as `root`, with `admin` as password.
 2. __IMPORTANT__: Go to the "SQL" tab and run the following SQL query to change the default password): `SET PASSWORD FOR root@localhost = PASSWORD('<your-new-password>');`
-3. Go to the "User accounts" tab and create a new password-enabled localhost user named `coldsweat`. Leave the `Create database with same name and grant all privileges` option unchecked. Apply priveleges as shown [here](https://www.dropbox.com/s/bu914ig0a3xgu67/coldsweat-mysql-user-priv.png?dl=0).
-4. Go to the "Databases" tab and create a new database named `coldsweat`. Set the appropriate `utf8mb4` localized encoding. For me, it was `utf8mb4_czech_ci`.
-5. Go to the "User accounts" tab again and click on "Edit privileges" for the newly created `coldsweat` user. Switch to the "Database" tab in this view and grant the user privileges over database `coldsweat`.
-6. __OPTIONAL__: as pointed out [here](http://stackoverflow.com/a/21158741), set the default storage engine to `InnoDB` (by default, `MyISAM`). [Here is why](https://dev.mysql.com/doc/refman/5.7/en/storage-engines.html).
+3. __OPTIONAL__: as pointed out [here](http://stackoverflow.com/a/21158741), set the default storage engine to `InnoDB` (by default, `MyISAM`). [Here is why](https://dev.mysql.com/doc/refman/5.7/en/storage-engines.html).
+4. Go to the "User accounts" tab and create a new password-enabled localhost user named `coldsweat`. Leave the `Create database with same name and grant all privileges` option unchecked. Apply priveleges as shown [here](https://www.dropbox.com/s/bu914ig0a3xgu67/coldsweat-mysql-user-priv.png?dl=0).
+5. Go to the "Databases" tab and create a new database named `coldsweat`. Set the appropriate `utf8mb4` localized encoding. For me, it was `utf8mb4_czech_ci`.
+6. Go to the "User accounts" tab again and click on "Edit privileges" for the newly created `coldsweat` user. Switch to the "Database" tab in this view and grant the user privileges over database `coldsweat`.
 7. __OPTIONAL__: if you go to the "Import" tab, that's where you can initialize the `coldsweat` database with data (e.g. after you convert your SQLite database into an ".sql" script, see [here](https://github.com/SkyCrawl/QColdsweat/wiki/Guide-to-migrating-your-SQLite-to-a-MySQL-like-database)).
 
 ## Step 3: SSH into your QNAP
