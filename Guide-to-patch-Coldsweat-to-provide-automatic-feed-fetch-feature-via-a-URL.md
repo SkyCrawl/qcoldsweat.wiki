@@ -2,9 +2,9 @@ Eventually, Coldsweat will have its own equivalent feature so this is a temporar
 
 Anyway, prerequisites to this hack are:
 
-1. Install ColdsweatQPKG v0.9.6-x.
+1. Install QColdsweat on your QNAP.
 2. Gain sFTP access to your QNAP.
-3. Make yourself familiar with [ColdsweatQPKG's folder structure](https://github.com/SkyCrawl/coldsweat-qpkg/wiki#coldsweatqpkgs-folder-structure).
+3. Make yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki#qcoldsweats-folder-structure).
 
 ## Step 1
 
