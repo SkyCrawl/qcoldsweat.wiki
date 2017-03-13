@@ -39,7 +39,7 @@ pip install psycopg2
 
 __WORK UNDER PROGRESS:__  
 I haven't succeeded in getting through yet, feel free to try yourself :). Guide:
-<https://www.postgresql.org/docs/9.1/static/server-start.html>
+<https://www.postgresql.org/docs/9.6/static/server-start.html>
 
 Eventually, we'll have to change Coldsweat's config, like [this](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-MySQL-like-database#step-4-ssh-or-sftp-into-your-qnap).
 
