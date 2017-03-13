@@ -1,8 +1,8 @@
 Eventually, Coldsweat will have its own uniform interface to migrate database content. Right now, however, we have to do this manually. Prerequisites:
 
-1. Install ColdsweatQPKG on your QNAP.
+1. Install QColdsweat on your QNAP.
 2. Gain sFTP access to your QNAP.
-3. Make yourself familiar with [ColdsweatQPKG's folder structure](https://github.com/SkyCrawl/coldsweat-qpkg/wiki).
+3. Make yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki).
 
 The below guide is made for UNIX/Linux like systems. The same process can be adapted for Windows though.
 
@@ -40,4 +40,4 @@ The result SQL script needs a little post-processing (the script is not exactly 
 3. Replace every field-enclosing backtick (``` ` ```) for a single quote (`'`) in the first `INSERT INTO` statement for every table. This is a heavy blunder of the python script...
 4. Replace `DROP TABLE IF EXISTS read;` for ```DROP TABLE IF EXISTS `read`;```. After all, `read` is a keyword for some databases and if you have a table named the same way, you have to escape it.
 
-Now, your SQL script should, hopefully, be accepted by most databases. Make sure you have a MySQL-like database ready (follow [this](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Befriend-Coldsweat-with-a-MySQL-like-database) guide) and import the SQL script into it.
+Now, your SQL script should, hopefully, be accepted by most databases. Make sure you have a MySQL-like database ready (follow [this](https://github.com/SkyCrawl/coldsweat-qpkg/wiki/Befriend-QColdsweat-with-a-MySQL-like-database) guide) and import the SQL script into it.
