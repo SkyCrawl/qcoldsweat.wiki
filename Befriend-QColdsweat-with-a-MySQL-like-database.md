@@ -7,7 +7,7 @@ But it should be easily adaptable for other devices, databases or administration
 
 __WARNING!!!__  
 
-1. As pointed out below, Coldsweat currently only supports MySQL 5.5. At the time of writing, that means MariaDB v5.5.54.
+1. As pointed out below, Coldsweat currently only supports MySQL 5.5. At the time of writing, that means MariaDB v5.5.54 (but higher versions have already been released for MySQL 5.6 and 5.7).
 2. QTS already includes MariaDB but it is not clear which version. For example, QTS 4.2.3 (build 20170213) includes MariaDB v5.5.51 for TS-251 and MariaDB v5.5.44 for TS-212. It means that QNAP upgrades the included MariaDB pretty much at will, which in turn means that QColdsweat may stop working after virtually any QTS upgrade. In extreme cases, even your databases might become corrupted with the upgrade. With that in mind, I urge anyone taking this route to regularly [backup their databases](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/), unless installing one's own MySQL or [PostgreSQL](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-PostgreSQL-database) database is preferred.
 
 ## Step 1: open the web console of your QNAP
