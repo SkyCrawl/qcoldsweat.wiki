@@ -3,12 +3,10 @@ This guide is specific for:
 * MariaDB database included in the firmware (QTS),
 * and `phpMyAdmin` (respective administration tool).
 
-But it should be easily adaptable for other devices, databases or administration tools :).
+But it should be easily adaptable for other devices, databases or administration tools. It also assumes that you've made yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki).
 
 __WARNING!!!__  
 As pointed out below, Coldsweat currently only supports MySQL 5.5. At the time of writing, QTS 4.2.2 already includes MariaDB 5.3 and MySQL 5.5, which means that QColdsweat may stop working after virtually any QTS upgrade if you're not careful. In extreme cases, even the database might become corrupted. With that in mind, I urge anyone taking this route to regularly [backup their database](https://mariadb.com/kb/en/mariadb/backup-and-restore-overview/), unless installing one's own MySQL or [PostgreSQL](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-PostgreSQL-database) database is preferred.
-
-This guide further assumes that you've made yourself familiar with [QColdsweat's folder structure](https://github.com/SkyCrawl/QColdsweat/wiki).
 
 ## Step 1: open the web console of your QNAP
 
