@@ -6,6 +6,8 @@ In case you're like me and get the brilliant idea to make QNAP's linker prefer E
 
 The solution might be to run Postgre in some sort of virtual environment. However, that is not among my Linux skills yet and even then, it's a bit of a hassle. Another solution is static compilation (embeds the referenced libraries into the binaries) but Entware's `gcc` doesn't support that. In short, we've hit a deadlock of sorts, with the most obvious way out being cross-compilation.
 
+To complete my explanation, [this](https://github.com/SkyCrawl/QColdsweat/blob/master/shared/install-postgre-9.5.5.sh) was my installation process.
+
 ## What are my options then?
 
 __WORK UNDER PROGRESS:__  
