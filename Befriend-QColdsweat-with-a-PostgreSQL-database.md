@@ -40,6 +40,8 @@ pip install psycopg2
 __WORK UNDER PROGRESS:__  
 I haven't succeeded in getting through yet, feel free to try yourself :).
 
+Eventually, we'll have to change Coldsweat's config, like [this](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-MySQL-like-database#step-4-ssh-or-sftp-into-your-qnap).
+
 ## Final note: don't bother installing from source
 
 Why? Because I tried :). When I compiled PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries were linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded again when the compiled binary is executed. Not surprising that Entware's `gcc` compiles against Entware's libraries. Problem is, system libraries were looked up and loaded when I tried to execute the compiled binary. It would seem that QNAP's linker is distinct from Entware's and logically, it prefers system libraries (not Entware's). But system libraries are VERY old (at least, QTS's GLIBC is leaps and bounds behind Entware's) and the compiled binary simply did not run.
