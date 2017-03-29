@@ -1,3 +1,6 @@
+__WORK UNDER PROGRESS:__  
+Consider this page only a draft for now. Don't take it too seriously.
+
 Coldsweat uses the [psycopg2](https://github.com/psycopg/psycopg2) python module to communicate with PostgreSQL and at the time of writing, its [compatibility](https://github.com/psycopg/psycopg2/blob/master/doc/src/install.rst) is:
 * Python 2 versions from 2.6 to 2.7
 * Python 3 versions from 3.2 to 3.6
