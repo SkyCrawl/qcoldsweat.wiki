@@ -6,6 +6,8 @@ Consider this page only a draft for now. Don't take it too seriously.
 <https://www.postgresql.org/docs/9.6/static/bookindex.html>  
 <http://stackoverflow.com/questions/1471571/how-to-configure-postgresql-for-the-first-time>  
 <http://stackoverflow.com/questions/2172569/how-do-i-login-and-authenticate-to-postgresql-after-a-fresh-install>
+<https://www.adminer.org/>
+<https://github.com/vrana/adminer/>
 
 Coldsweat uses the [psycopg2](https://github.com/psycopg/psycopg2) python module to communicate with PostgreSQL and at the time of writing, its [compatibility](https://github.com/psycopg/psycopg2/blob/master/doc/src/install.rst) is:
 * Python 2 versions from 2.6 to 2.7
