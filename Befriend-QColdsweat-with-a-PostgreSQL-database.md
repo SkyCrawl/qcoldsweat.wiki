@@ -43,12 +43,87 @@ I haven't succeeded in getting through yet, feel free to try yourself :). Guide:
 
 Eventually, we'll have to change Coldsweat's config, like [this](https://github.com/SkyCrawl/QColdsweat/wiki/Befriend-QColdsweat-with-a-MySQL-like-database#step-4-ssh-or-sftp-into-your-qnap).
 
-## Final note: don't bother installing from source
+## Off-topic: a note to installing from source
 
-Why? Because I tried :). When I compiled PostgreSQL v9.5.5 with Entware's `gcc`, the compiled binaries were linked against Entware's shared (dynamic) libraries, including GLIBC. It means that every required library is looked up and loaded again when the compiled binary is executed. Not surprising that Entware's `gcc` compiles against Entware's libraries. Problem is, system libraries were looked up and loaded when I tried to execute the compiled binary. It would seem that QNAP's linker is distinct from Entware's and logically, it prefers system libraries (not Entware's). But system libraries are VERY old (at least, QTS's GLIBC is leaps and bounds behind Entware's) and the compiled binary simply did not run.
+When we SSH into our QNAP and execute `gcc -print-search-dirs`, we will see:
+```
+install:
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/
 
-In case you're like me and get the brilliant idea to make QNAP's linker prefer Entware's libraries, **DON'T**. You see, QTS's system tools are compiled against system libraries, and **DYNAMICALLY**. If you point the linker to Entware's libraries instead, pretty much all system tools (including `echo`) will crap out on segmentation faults. In general, no software can cope with newer versions of libraries without extra modifications.
+programs: =
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i386-linux-gnu/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/bin/i486-openwrt-linux-gnu/6.3.0/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/bin/i386-linux-gnu/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/bin/
 
-The solution might be to run Postgre in some sort of virtual environment. However, that is not among my Linux skills yet and even then, it's a bit of a hassle. Another solution is static compilation (embeds the referenced libraries into the binaries) but Entware's `gcc` doesn't support that. In short, we've hit a deadlock of sorts, with the most obvious way out being cross-compilation.
+libraries: =
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i386-linux-gnu/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/lib/i486-openwrt-linux-gnu/6.3.0/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/lib/i386-linux-gnu/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../../i486-openwrt-linux-gnu/lib/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../i486-openwrt-linux-gnu/6.3.0/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../i386-linux-gnu/
+/share/CACHEDEV1_DATA/.qpkg/Entware-ng/bin/../lib/gcc/i486-openwrt-linux-gnu/6.3.0/../../../
+/lib/i486-openwrt-linux-gnu/6.3.0/
+/lib/i386-linux-gnu/
+/lib/
+/usr/lib/i486-openwrt-linux-gnu/6.3.0/
+/usr/lib/i386-linux-gnu/
+/usr/lib/
+```
 
-To complete the explanation, [this](https://github.com/SkyCrawl/QColdsweat/blob/master/shared/install-postgre-9.5.5.sh) was my installation process.
+This means that Entware's GCC tries to compile against its own set of shared (dynamic) libraries first, and only then against the system's. Hardly surprising. However, because paths towards the libraries are not embedded inside the compiled software:
+```
+$ ldd ./postgres 
+    linux-gate.so.1 =>  (0xf7746000)
+    libdl.so.2 => /lib/libdl.so.2 (0xf7739000)
+    libm.so.6 => /lib/libm.so.6 (0xf7713000)
+    libgcc_s.so.1 => /lib/libgcc_s.so.1 (0xf7708000)
+    libc.so.6 => /lib/libc.so.6 (0xf75d5000)
+    /lib/ld-linux.so.2 (0xf7747000)
+```
+
+every required library is looked up and loaded at runtime, again and again. Problem is, when we launch the compiled database for example, the system linker is used. It is completely independent of Entware and quite logically, it prefers system libraries (it doesn't even see Entware's). But system libraries are VERY old (at least, QTS's GLIBC is leaps and bounds behind Entware's) and that's why we'll likely see an error related to GLIBC. The database was compiled against a much newer version than the one provided at runtime. In general, no software can cope with that.
+
+Now, if you're like me and get the "brilliant" idea of making QNAP's linker prefer Entware's libraries, do yourself a favor and just **DON'T**. You see, QTS's system tools are compiled against system libraries, and **DYNAMICALLY**. If you make the unspeakable change, pretty much all system tools (including `echo`) will crap out on segmentation faults. And even if you're clever enough to append paths to Entware's libraries to the end of (`/etc/ld.so.conf`), you'll be disappointed nevertheless. Despite QNAP's linker should respect the order in which paths are defined (just like any other linker does), it simply doesn't :).
+
+In theory, I can see multiple solutions:
+1. Static compilation (embeds the referenced libraries into the compiled software so they don't have to be looked up at runtime). Problem is, Entware doesn't support that and probably never will. This is a no-go.
+2. Cross-compilation. Ugh... is there really no other way?
+3. Modification of Entware's linker, prior to compilation:
+```
+$ ld --help
+Usage: ld [options] file...
+Options:
+  -d, -dc, -dp                Force common symbols to be defined
+  -E, --export-dynamic        Export all dynamic symbols
+  --no-export-dynamic         Undo the effect of --export-dynamic
+  -h FILENAME, -soname FILENAME
+                              Set internal name of shared library
+  -I PROGRAM, --dynamic-linker PROGRAM
+                              Set PROGRAM as the dynamic linker to use
+  --no-dynamic-linker         Produce an executable with no program interpreter header
+  -l LIBNAME, --library LIBNAME
+                              Search for library LIBNAME
+  -L DIRECTORY, --library-path DIRECTORY
+                              Add DIRECTORY to library search path
+  --sysroot=<DIRECTORY>       Override the default sysroot location
+  -M, --print-map             Print map file on standard output
+  --no-undefined              Do not allow unresolved references in object files
+  --allow-shlib-undefined     Allow unresolved references in shared libraries
+  --no-allow-shlib-undefined  Do not allow unresolved references in shared libs
+  -nostdlib                   Only use library directories specified on
+                                the command line
+  --print-sysroot             Print current sysroot
+  -rpath PATH                 Set runtime shared library search path
+  -rpath-link PATH            Set link time shared library search path
+```
+4. Launching the database in some sort of virtual environment. Not among my Linux skills yet and even then, it's a huge bother that may not work on QNAP or some models, at least.
+5. Modification of all compiled binary tools and libraries to reference shared library by absolute paths. This is a terrible bother too.
+6. Temporary modification of the `LDFLAGS` environmental variable (to override library search path order in a manner independent of actual linker used). I can confirm this works, and quite well actually.
+
+In my [installation script](https://github.com/SkyCrawl/QColdsweat/blob/master/shared/install-postgre-9.5.5.sh) (still unfinished), I used the last solution.
